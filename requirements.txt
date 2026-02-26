@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-multipart
+sqlalchemy
+celery
+redis
+crewai
+langchain-community
+pypdf
