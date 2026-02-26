@@ -36,3 +36,67 @@ The system analyzes financial documents like Tesla's Q2 2025 financial update.
 - Investment recommendations
 - Risk assessment
 - Market insights
+
+Instructions to run the project:
+
+Financial Document Analyzer
+Run Instructions (From Scratch)
+
+1. Open terminal inside the project folder.
+
+2. Create virtual environment:
+
+   python -m venv venv
+
+3. Activate virtual environment (Windows):
+
+   venv\Scripts\activate
+
+4. Update pip:
+
+   python -m pip install --upgrade pip
+
+5. Install dependencies:
+
+   pip install -r requirements.txt
+
+   If needed:
+   pip install crewai celery redis
+
+6. Start Redis:
+
+   If using Docker:
+   docker run -d -p 6379:6379 redis
+
+   OR if Redis is installed locally:
+   redis-server
+
+7. Start Celery Worker:
+
+   python -m celery -A celery_worker.celery worker --pool=solo --loglevel=info
+
+   Leave this terminal open.
+
+8. Start FastAPI Server (open new terminal):
+
+   Activate venv again:
+   venv\Scripts\activate
+
+   Run:
+   uvicorn main:app --reload
+
+9. Open browser and go to:
+
+   http://127.0.0.1:8000/docs
+
+10. Test the API:
+
+   - Use POST /analyze
+   - Upload a PDF file
+   - Click Execute
+
+11. Check stored results:
+
+   - Use GET /history
+
+If all steps run without errors, the application is working successfully.
